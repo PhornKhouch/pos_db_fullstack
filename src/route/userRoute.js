@@ -1,0 +1,19 @@
+
+var {GetUser,Create ,GetOne ,login , Update ,Delete ,sendOTP, verifyOtp, resetPassword} = require('../controllers/userController');
+// var auth = require('../auth/middleware');
+const Users = (app)=>{
+        
+    app.get('/api/user' ,GetUser);
+    app.get('/api/user/:id' ,GetOne);
+    app.post('/api/user' ,Create);
+    app.put('/api/user' ,Update);
+    app.post('/api/user/login' ,login);
+    app.post('/api/user/sendOTP' ,sendOTP);
+    app.post('/api/user/verifyOTP' ,verifyOtp);
+    app.post('/api/user/resetPassword' ,resetPassword);
+    app.delete('/api/user/:id' ,Delete);
+
+}
+
+
+module.exports = Users ;
